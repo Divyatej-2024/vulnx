@@ -53,3 +53,11 @@ def test_ignores_non_vulnerable_or_malformed_criteria():
                 vulnerable=False), ASSET
     )
     assert not matches_asset_cpe({"cve": {"configurations": []}}, "not-a-cpe")
+
+
+def test_rejects_malformed_range_bound():
+    assert not matches_asset_cpe(_record("cpe:2.3:a:acme:widget:*:*:*:*:*:*:*:*", versionStartIncluding=2), ASSET)
+
+
+def test_requires_explicit_vulnerable_flag():
+    assert not matches_asset_cpe(_record("cpe:2.3:a:acme:widget:*:*:*:*:*:*:*:*", vulnerable=None), ASSET)
