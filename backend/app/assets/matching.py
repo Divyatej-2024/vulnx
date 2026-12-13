@@ -23,7 +23,7 @@ def _parse_cpe(value: str) -> list[str] | None:
 
 
 def _numeric_version(value: str) -> tuple[int, ...] | None:
-    if not _NUMERIC_VERSION.fullmatch(value):
+    if not isinstance(value, str) or not _NUMERIC_VERSION.fullmatch(value):
         return None
     try:
         return tuple(int(part) for part in value.split("."))
@@ -33,7 +33,7 @@ def _numeric_version(value: str) -> tuple[int, ...] | None:
 
 def _criteria_matches(asset: list[str], entry: dict[str, Any]) -> bool:
     criteria = _parse_cpe(entry.get("criteria") or entry.get("cpe23Uri") or "")
-    if criteria is None or entry.get("vulnerable") is False:
+    if criteria is None or entry.get("vulnerable") is not True:
         return False
 
     # CPE part, vendor and product must match. NVD wildcard criteria are
