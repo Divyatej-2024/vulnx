@@ -8,7 +8,7 @@ from __future__ import annotations
 import re
 from typing import Any
 
-_NUMERIC_VERSION = re.compile(r"^\\d+(?:\\.\\d+)*$")
+_NUMERIC_VERSION = re.compile(r"^\d+(?:\.\d+)*$")
 
 
 def _parse_cpe(value: str) -> list[str] | None:
