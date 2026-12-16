@@ -102,3 +102,7 @@ ml_pipeline/   Experimental model training entry point
 The ML training script currently expects a generated feature dataset; no trained model is included. The API and dashboard work without the model.
 
 See [mobile/README.md](mobile/README.md) for phone development and Android/iOS build instructions.
+
+### Vercel browser-test project
+
+Browser checks run in GitHub Actions; the directory `tests/browser` is not a Python application. In Vercel, deploy the frontend and backend projects only, and skip automatic build attempts for the separate test-directory project. Do not disable the Chromium workflow.
